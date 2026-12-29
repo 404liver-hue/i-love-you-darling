@@ -5,15 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10091d">
 
-<title>For You, Darling ♡</title>
+<title>Both, Always ♡</title>
 
 <style>
 :root {
-    --night: #080612;
-    --purple: #4b286d;
-    --lavender: #d9c3ff;
+    --purple: #b995e8;
     --soft: #f5edff;
-    --muted: #c7b2df;
+    --muted: #cbb6e4;
 }
 
 * {
@@ -27,83 +25,62 @@ html {
 body {
     margin: 0;
     min-height: 100vh;
-    overflow-x: hidden;
-    background: var(--night);
     color: var(--soft);
+    background: #10091d;
     font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
 }
 
-/* BACKGROUND */
+/* BACKGROUND IMAGE */
 
-.universe {
+.background {
     position: fixed;
     inset: 0;
     z-index: 0;
     overflow: hidden;
-
-    background:
-        radial-gradient(ellipse at 50% 20%, rgba(132,83,166,.46), transparent 37%),
-        radial-gradient(ellipse at 75% 46%, rgba(76,42,116,.42), transparent 38%),
-        radial-gradient(ellipse at 27% 68%, rgba(79,53,132,.35), transparent 42%),
-        linear-gradient(155deg,#0a0717,#211334 43%,#0b091a);
 }
 
-.nebula {
+.background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: blur(3px) brightness(.42);
+    transform: scale(1.04);
+}
+
+.background::after {
+    content: "";
     position: absolute;
-    inset: -18%;
-    opacity: .55;
-    filter: blur(35px);
+    inset: 0;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(13, 7, 25, .65),
+            rgba(17, 9, 29, .76) 45%,
+            rgba(12, 7, 22, .88)
+        );
+}
+
+/* PURPLE ATMOSPHERE */
+
+.ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
 
     background:
-        radial-gradient(ellipse at 24% 30%,rgba(147,95,185,.43),transparent 22%),
-        radial-gradient(ellipse at 51% 23%,rgba(191,139,208,.36),transparent 25%),
-        radial-gradient(ellipse at 73% 44%,rgba(111,74,164,.42),transparent 25%),
-        radial-gradient(ellipse at 42% 65%,rgba(117,83,174,.34),transparent 24%);
-
-    animation: nebulaMove 35s ease-in-out infinite alternate;
-}
-
-@keyframes nebulaMove {
-    from {
-        transform: translate(-2%,-1%) rotate(-10deg);
-    }
-    to {
-        transform: translate(3%,2%) rotate(5deg);
-    }
-}
-
-/* MOON */
-
-.moon {
-    position: absolute;
-    top: 8%;
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: clamp(100px,18vw,175px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-
-    background:
-        radial-gradient(circle at 33% 27%,
-        #fff 0%,
-        #eedcff 35%,
-        #c6a6df 75%,
-        #7c5d99 100%);
-
-    box-shadow:
-        0 0 35px 10px rgba(224,192,255,.35),
-        0 0 110px 35px rgba(171,119,219,.25);
-
-    animation: moonGlow 7s ease-in-out infinite alternate;
-}
-
-@keyframes moonGlow {
-    to {
-        box-shadow:
-            0 0 45px 15px rgba(224,192,255,.45),
-            0 0 140px 45px rgba(171,119,219,.35);
-    }
+        radial-gradient(
+            ellipse at 50% 15%,
+            rgba(147, 102, 193, .20),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 50% 90%,
+            rgba(108, 69, 157, .20),
+            transparent 50%
+        );
 }
 
 /* STARS */
@@ -113,15 +90,15 @@ body {
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 1;
+    z-index: 2;
     pointer-events: none;
 }
 
-/* MAIN CONTENT */
+/* MAIN */
 
 main {
     position: relative;
-    z-index: 2;
+    z-index: 3;
 
     width: 100%;
     min-height: 100vh;
@@ -130,96 +107,65 @@ main {
     flex-direction: column;
     align-items: center;
 
-    padding: 35px 18px 100px;
+    padding: 35px 20px 90px;
 }
+
+/* INTRO */
 
 .intro {
+    min-height: 85vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
     text-align: center;
-    margin-top: clamp(210px, 40vh, 350px);
-    animation: fadeUp 2s ease both;
-}
-
-.eyebrow {
-    font: 10px Arial, sans-serif;
-    letter-spacing: .35em;
-    text-transform: uppercase;
-    color: var(--lavender);
-}
-
-h1 {
-    font-size: clamp(34px,7vw,60px);
-    font-weight: 400;
-    margin: 18px 0;
-    text-shadow: 0 0 25px rgba(191,151,255,.5);
-}
-
-.subtitle {
-    font-size: clamp(14px,3vw,18px);
-    font-style: italic;
-    color: #e0d1f0;
-}
-
-/* PHOTO SECTION */
-
-.photo-section {
-    width: min(680px,100%);
-    margin: 100px auto 0;
-
-    opacity: 0;
-    transform: translateY(35px);
-
-    transition: opacity 2s ease, transform 2s ease;
-}
-
-.photo-section.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.photo-frame {
-    position: relative;
-    padding: 10px;
-
-    border: 1px solid rgba(225,202,255,.3);
-    border-radius: 18px;
-
-    background: rgba(25,15,40,.55);
-
-    box-shadow:
-        0 20px 70px rgba(0,0,0,.5),
-        0 0 45px rgba(171,119,219,.12);
-}
-
-.photo-frame img {
-    display: block;
     width: 100%;
-    height: auto;
-    max-height: 780px;
 
-    object-fit: cover;
-    border-radius: 11px;
+    animation: fadeIn 2.5s ease both;
 }
 
-.photo-caption {
-    text-align: center;
-    margin-top: 22px;
+.music-icon {
+    font-size: 38px;
+    color: #dfc6ff;
+    margin-bottom: 25px;
+    text-shadow: 0 0 25px #a878e5;
+    animation: musicGlow 3s ease-in-out infinite alternate;
+}
 
-    font-size: 14px;
+.intro-text {
+    font-size: clamp(17px, 4vw, 23px);
+    color: #eee1ff;
     font-style: italic;
-    color: #d9c3ff;
-    letter-spacing: .08em;
+    margin-bottom: 25px;
+}
+
+.intro-subtitle {
+    font: 10px Arial, sans-serif;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #cbb2e5;
+}
+
+@keyframes musicGlow {
+    to {
+        transform: scale(1.12);
+        text-shadow: 0 0 35px #c39aff;
+    }
 }
 
 /* POEM */
 
 .poem-wrap {
-    width: min(760px,100%);
-    margin: 85px auto 30px;
+    width: min(680px, 100%);
 
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(35px);
 
-    transition: opacity 2s ease, transform 2s ease;
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
 }
 
 .poem-wrap.visible {
@@ -228,47 +174,57 @@ h1 {
 }
 
 .poem-card {
-    padding: clamp(25px,5vw,50px);
+    width: 100%;
 
-    border: 1px solid rgba(225,202,255,.25);
-    border-radius: 22px;
+    padding: clamp(35px, 7vw, 65px) 24px;
+
+    border: 1px solid rgba(225, 202, 255, .23);
+    border-radius: 25px;
 
     background:
-        linear-gradient(145deg,
-        rgba(24,14,39,.82),
-        rgba(13,9,27,.88));
+        linear-gradient(
+            145deg,
+            rgba(24, 14, 39, .78),
+            rgba(14, 8, 27, .83)
+        );
 
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(13px);
+    -webkit-backdrop-filter: blur(13px);
 
     box-shadow:
-        0 20px 80px rgba(0,0,0,.38),
-        inset 0 0 35px rgba(177,138,255,.06);
+        0 20px 80px rgba(0, 0, 0, .35),
+        inset 0 0 40px rgba(177, 138, 255, .05);
 
     text-align: center;
 }
 
 .poem-title {
-    font-size: clamp(25px,5vw,36px);
+    font-size: clamp(29px, 6vw, 43px);
     font-weight: 400;
-    color: #eadbff;
 
-    margin-bottom: 35px;
+    color: #ead8ff;
 
-    text-shadow: 0 0 18px rgba(168,121,255,.4);
+    margin: 0 0 55px;
+
+    text-shadow: 0 0 25px rgba(190, 146, 255, .4);
 }
 
+/* STANZAS */
+
 .stanza {
-    font-size: clamp(15px,2.5vw,19px);
-    line-height: 1.95;
+    font-size: clamp(16px, 3.5vw, 22px);
+    line-height: 2;
 
     color: #f5edff;
 
-    margin: 0 auto 38px;
+    margin: 0 auto 55px;
 
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(18px);
 
-    transition: opacity 1.7s ease, transform 1.7s ease;
+    transition:
+        opacity 1.8s ease,
+        transform 1.8s ease;
 }
 
 .stanza.show {
@@ -276,12 +232,19 @@ h1 {
     transform: translateY(0);
 }
 
-.signature {
-    margin-top: 40px;
+.stanza:last-of-type {
+    margin-bottom: 0;
+}
 
-    color: #d4b8f5;
-    font-size: 16px;
+/* SIGNATURE */
+
+.signature {
+    margin-top: 65px;
+
+    font-size: clamp(17px, 3.5vw, 22px);
     font-style: italic;
+
+    color: #d9c0fa;
 
     opacity: 0;
     transition: opacity 2s ease;
@@ -294,15 +257,15 @@ h1 {
 /* FOOTER */
 
 footer {
-    margin-top: 65px;
+    margin-top: 130px;
 
     text-align: center;
 
-    color: #b5a0ce;
     font: 10px Arial, sans-serif;
+    letter-spacing: .3em;
 
-    letter-spacing: .2em;
-    text-transform: uppercase;
+    color: #c3acd9;
+    opacity: .8;
 }
 
 /* MUSIC PLAYER */
@@ -316,28 +279,20 @@ footer {
 
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 
-    padding: 9px 14px;
+    padding: 13px 19px;
 
-    border: 1px solid rgba(225,202,255,.3);
-    border-radius: 30px;
+    border: 1px solid rgba(225, 202, 255, .25);
+    border-radius: 35px;
 
-    background: rgba(20,13,34,.92);
+    background: rgba(20, 12, 35, .85);
+
     backdrop-filter: blur(12px);
 
     color: white;
 
     font: 12px Arial, sans-serif;
-}
-
-.music button {
-    border: none;
-    background: transparent;
-    color: white;
-
-    font-size: 17px;
-    cursor: pointer;
 }
 
 .equalizer {
@@ -352,12 +307,12 @@ footer {
     width: 3px;
     height: 5px;
 
-    background: #d0adff;
-    border-radius: 3px;
+    background: #d8b8ff;
+    border-radius: 5px;
 }
 
 .music.playing .equalizer i {
-    animation: equalize .7s ease-in-out infinite alternate;
+    animation: equalize .7s infinite alternate;
 }
 
 .music.playing .equalizer i:nth-child(2) {
@@ -378,76 +333,9 @@ footer {
     }
 }
 
-#status {
-    font-size: 11px;
-    color: #ddccef;
-}
+/* STAR ANIMATIONS */
 
-/* AUTOPLAY FALLBACK */
-
-.tap-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-
-    display: none;
-    place-items: center;
-
-    padding: 25px;
-
-    background: rgba(7,5,15,.78);
-    backdrop-filter: blur(9px);
-
-    text-align: center;
-}
-
-.tap-overlay.show {
-    display: grid;
-}
-
-.tap-box {
-    width: min(330px,100%);
-
-    padding: 35px 25px;
-
-    border: 1px solid rgba(225,202,255,.35);
-    border-radius: 25px;
-
-    background: rgba(25,16,42,.97);
-
-    box-shadow: 0 0 55px rgba(139,97,207,.25);
-}
-
-.tap-box .icon {
-    font-size: 35px;
-    color: #d8c2ff;
-    margin-bottom: 20px;
-}
-
-.tap-box p {
-    color: #e8dcf6;
-    line-height: 1.7;
-    font-size: 14px;
-}
-
-.tap-box button {
-    padding: 13px 30px;
-
-    border: 1px solid rgba(225,202,255,.55);
-    border-radius: 30px;
-
-    background: #8059b4;
-    color: white;
-
-    font: 12px Arial, sans-serif;
-    letter-spacing: .12em;
-
-    cursor: pointer;
-}
-
-/* ANIMATIONS */
-
-@keyframes fadeUp {
+@keyframes fadeIn {
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -459,29 +347,45 @@ footer {
     }
 }
 
-@media(max-width:600px) {
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    main {
+        padding: 20px 15px 80px;
+    }
+
     .intro {
-        margin-top: 260px;
-    }
-
-    .photo-section {
-        margin-top: 80px;
-    }
-
-    .poem-wrap {
-        margin-top: 65px;
+        min-height: 85vh;
     }
 
     .poem-card {
-        padding: 27px 19px;
+        padding: 38px 20px;
+    }
+
+    .poem-title {
+        margin-bottom: 45px;
     }
 
     .stanza {
-        line-height: 1.85;
+        line-height: 1.9;
+        margin-bottom: 48px;
+    }
+
+    .signature {
+        margin-top: 55px;
+    }
+
+    footer {
+        margin-top: 100px;
+    }
+
+    .background img {
+        object-position: center;
     }
 }
 
-@media(prefers-reduced-motion:reduce) {
+@media(prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
@@ -495,50 +399,33 @@ footer {
 
 <body>
 
-<!-- BACKGROUND -->
+<!-- BACKGROUND PHOTO -->
 
-<div class="universe">
-    <div class="nebula"></div>
-    <div class="moon"></div>
+<div class="background">
+    <img
+        src="images/49f06e67c92ef0fdbb937d1dece0fa7b.jpg"
+        alt=""
+    >
 </div>
+
+<div class="ambient"></div>
 
 <canvas id="stars"></canvas>
 
 <main>
 
-    <!-- INTRO -->
+    <!-- INTRODUCTION -->
 
     <section class="intro">
 
-        <div class="eyebrow">
-            a little universe, made for you
+        <div class="music-icon">♫</div>
+
+        <div class="intro-text">
+            A little melody for you, darling.
         </div>
 
-        <h1>For You, Darling ♡</h1>
-
-        <div class="subtitle">
-            they say the most beautiful things are felt.
-        </div>
-
-    </section>
-
-
-    <!-- YOUR PHOTO -->
-
-    <section class="photo-section" id="photo">
-
-        <div class="photo-frame">
-
-            <img
-                src="images/49f06e67c92ef0fdbb937d1dece0fa7b.jpg"
-                alt="A beautiful moment together"
-                loading="eager"
-            >
-
-        </div>
-
-        <div class="photo-caption">
-            a moment i'd wish to keep forever ♡
+        <div class="intro-subtitle">
+            made with love, just for you ♡
         </div>
 
     </section>
@@ -550,10 +437,9 @@ footer {
 
         <div class="poem-card">
 
-            <h2 class="poem-title">
+            <h1 class="poem-title">
                 Both, Always.
-            </h2>
-
+            </h1>
 
             <p class="stanza">
                 they say that<br>
@@ -561,7 +447,6 @@ footer {
                 are not seen, but felt.<br>
                 although, i think you are both.
             </p>
-
 
             <p class="stanza">
                 your beauty has never<br>
@@ -572,7 +457,6 @@ footer {
                 the flames of our fire.
             </p>
 
-
             <p class="stanza">
                 they say that<br>
                 the most beautiful things<br>
@@ -580,11 +464,8 @@ footer {
                 so why are you both?
             </p>
 
-
             <div class="signature" id="signature">
-                - lovedbytiffany ♡
-                <br><br>
-                and always, your darling.
+                and always, your darling. ♡
             </div>
 
         </div>
@@ -593,7 +474,7 @@ footer {
 
 
     <footer>
-        made with love, just for you ♡
+        MADE WITH LOVE, JUST FOR YOU ♡
     </footer>
 
 </main>
@@ -603,21 +484,16 @@ footer {
 
 <audio
     id="song"
-    src="music/Amiel%20Sol%20-%20Ikaw%20Lang%20Patutunguhan%20%28SPOTISAVER%29.mp3"
+    src="music/Amiel%20Sol%20-%20Ikaw%20Lang%20Patutunguhan%20(SPOTISAVER).mp3"
     preload="auto"
-    autoplay
     loop
     playsinline>
 </audio>
 
 
-<!-- MUSIC CONTROL -->
+<!-- MUSIC STATUS -->
 
 <div class="music" id="musicBar">
-
-    <button id="toggle" aria-label="Play music">
-        ▶
-    </button>
 
     <span class="equalizer">
         <i></i>
@@ -626,39 +502,16 @@ footer {
         <i></i>
     </span>
 
-    <span id="status">
-        loading music...
-    </span>
-
-</div>
-
-
-<!-- AUTOPLAY FALLBACK -->
-
-<div class="tap-overlay" id="tapOverlay">
-
-    <div class="tap-box">
-
-        <div class="icon">♫</div>
-
-        <p>
-            A little melody for you, darling.
-        </p>
-
-        <button id="startMusic">
-            PLAY ME ♡
-        </button>
-
-    </div>
+    <span id="status">loading melody...</span>
 
 </div>
 
 
 <script>
 
-/* =================================
+/* ===================================
    STARFIELD ANIMATION
-================================= */
+=================================== */
 
 const canvas = document.getElementById("stars");
 const ctx = canvas.getContext("2d");
@@ -666,13 +519,8 @@ const ctx = canvas.getContext("2d");
 let width;
 let height;
 let stars = [];
-let meteors = [];
 
-const reducedMotion =
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-
-function resizeCanvas() {
+function resize() {
 
     width = window.innerWidth;
     height = window.innerHeight;
@@ -688,48 +536,26 @@ function resizeCanvas() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const count = Math.min(
-        220,
-        Math.floor(width * height / 4200)
+        180,
+        Math.floor(width * height / 4500)
     );
 
-    stars = Array.from({length: count}, () => ({
+    stars = Array.from({ length: count }, () => ({
 
         x: Math.random() * width,
         y: Math.random() * height,
 
         radius: Math.random() * 1.4 + .3,
 
-        opacity: Math.random() * .65 + .2,
+        opacity: Math.random() * .7 + .2,
 
-        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * .002 + .0005,
 
-        speed: Math.random() * .0015 + .0004
+        phase: Math.random() * Math.PI * 2
 
     }));
 
 }
-
-
-function createMeteor() {
-
-    meteors.push({
-
-        x: Math.random() * width,
-
-        y: Math.random() * height * .5,
-
-        vx: Math.random() * 5 + 5,
-
-        vy: Math.random() * 4 + 3,
-
-        age: 0,
-
-        life: 45
-
-    });
-
-}
-
 
 function animateStars(time) {
 
@@ -737,16 +563,12 @@ function animateStars(time) {
 
     stars.forEach(star => {
 
-        const alpha =
-            star.opacity *
-            (.55 + .45 * Math.sin(
-                time * star.speed + star.phase
-            ));
+        const alpha = star.opacity *
+            (.5 + .5 * Math.sin(time * star.speed + star.phase));
 
         ctx.beginPath();
 
-        ctx.fillStyle =
-            `rgba(244,231,255,${alpha})`;
+        ctx.fillStyle = `rgba(244,231,255,${alpha})`;
 
         ctx.arc(
             star.x,
@@ -760,236 +582,77 @@ function animateStars(time) {
 
     });
 
-
-    if (!reducedMotion && Math.random() < .012) {
-
-        if (meteors.length < 3) {
-            createMeteor();
-        }
-
-    }
-
-
-    meteors.forEach(meteor => {
-
-        meteor.x += meteor.vx;
-        meteor.y += meteor.vy;
-        meteor.age++;
-
-        const alpha =
-            Math.max(0, 1 - meteor.age / meteor.life);
-
-        ctx.strokeStyle =
-            `rgba(220,185,255,${alpha})`;
-
-        ctx.lineWidth = 2;
-
-        ctx.beginPath();
-
-        ctx.moveTo(
-            meteor.x - 65,
-            meteor.y - 45
-        );
-
-        ctx.lineTo(
-            meteor.x,
-            meteor.y
-        );
-
-        ctx.stroke();
-
-    });
-
-
-    meteors = meteors.filter(
-        meteor => meteor.age < meteor.life
-    );
-
-
-    if (!reducedMotion) {
-        requestAnimationFrame(animateStars);
-    }
+    requestAnimationFrame(animateStars);
 
 }
 
+resize();
 
-resizeCanvas();
-
-window.addEventListener("resize", resizeCanvas);
+window.addEventListener("resize", resize);
 
 requestAnimationFrame(animateStars);
 
 
-/* =================================
-   MUSIC PLAYER
-================================= */
+/* ===================================
+   AUTOMATIC MUSIC PLAYBACK
+=================================== */
 
 const audio = document.getElementById("song");
 
 const musicBar = document.getElementById("musicBar");
 
-const toggle = document.getElementById("toggle");
-
 const status = document.getElementById("status");
 
-const overlay = document.getElementById("tapOverlay");
 
-const startMusic = document.getElementById("startMusic");
-
-
-function updatePlayingState() {
-
-    musicBar.classList.add("playing");
-
-    toggle.textContent = "Ⅱ";
-
-    toggle.setAttribute(
-        "aria-label",
-        "Pause music"
-    );
-
-    status.textContent = "now playing ♡";
-
-    overlay.classList.remove("show");
-
-}
-
-
-function updatePausedState() {
-
-    musicBar.classList.remove("playing");
-
-    toggle.textContent = "▶";
-
-    toggle.setAttribute(
-        "aria-label",
-        "Play music"
-    );
-
-    status.textContent = "paused";
-
-}
-
-
-async function playMusic() {
+async function startMusic() {
 
     try {
 
+        audio.volume = 0.85;
+
         await audio.play();
 
-        updatePlayingState();
+        musicBar.classList.add("playing");
+
+        status.textContent = "now playing ♡";
 
     } catch (error) {
 
-        console.log(
-            "Autoplay was blocked or the audio could not load:",
-            error
-        );
+        console.log("Autoplay was blocked:", error);
 
         musicBar.classList.remove("playing");
 
-        toggle.textContent = "▶";
-
-        status.textContent = "tap to play";
-
-        overlay.classList.add("show");
+        status.textContent = "autoplay restricted";
 
     }
 
 }
 
 
-function pauseMusic() {
-
-    audio.pause();
-
-    updatePausedState();
-
-}
-
-
-/* PLAY / PAUSE BUTTON */
-
-toggle.addEventListener("click", () => {
-
-    if (audio.paused) {
-
-        playMusic();
-
-    } else {
-
-        pauseMusic();
-
-    }
-
-});
-
-
-/* FALLBACK BUTTON */
-
-startMusic.addEventListener("click", () => {
-
-    playMusic();
-
-});
-
-
-/* AUDIO EVENTS */
-
-audio.addEventListener("playing", updatePlayingState);
-
-audio.addEventListener("pause", () => {
-
-    if (!audio.ended) {
-        updatePausedState();
-    }
-
-});
-
-
-audio.addEventListener("error", () => {
-
-    status.textContent = "music unavailable";
-
-    console.error(
-        "Audio file could not be loaded. Check the GitHub file path."
-    );
-
-});
-
-
-/* ATTEMPT AUTOPLAY IMMEDIATELY */
+/* Attempt playback immediately when the page loads. */
 
 window.addEventListener("load", () => {
 
-    playMusic();
+    setTimeout(() => {
+
+        startMusic();
+
+    }, 1000);
 
 });
 
 
-/* =================================
+/* ===================================
    POEM REVEAL
-================================= */
-
-const photo = document.getElementById("photo");
-
-const poem = document.getElementById("poem");
-
-const stanzas = document.querySelectorAll(".stanza");
-
-const signature = document.getElementById("signature");
-
+=================================== */
 
 setTimeout(() => {
 
-    photo.classList.add("visible");
-
-}, 3000);
-
-
-setTimeout(() => {
+    const poem = document.getElementById("poem");
 
     poem.classList.add("visible");
+
+    const stanzas = document.querySelectorAll(".stanza");
 
     stanzas.forEach((stanza, index) => {
 
@@ -997,19 +660,39 @@ setTimeout(() => {
 
             stanza.classList.add("show");
 
-        }, 1200 + index * 2800);
+        }, 1000 + index * 2200);
 
     });
 
-
     setTimeout(() => {
 
-        signature.classList.add("show");
+        document.getElementById("signature")
+            .classList.add("show");
 
-    }, 1200 + stanzas.length * 2800);
+    }, 1000 + stanzas.length * 2200);
 
-}, 7000);
+}, 9000);
 
+
+/* ===================================
+   AUDIO ERROR HANDLING
+=================================== */
+
+audio.addEventListener("error", () => {
+
+    status.textContent = "music unavailable";
+
+    console.error(
+        "Unable to load the MP3. Check the filename and folder."
+    );
+
+});
+
+audio.addEventListener("ended", () => {
+
+    audio.play();
+
+});
 
 </script>
 
