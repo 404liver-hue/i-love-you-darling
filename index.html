@@ -9,9 +9,10 @@
 
 <style>
 :root {
-    --purple: #b995e8;
-    --soft: #f5edff;
-    --muted: #cbb6e4;
+    --purple: #a77bd5;
+    --light: #eadbff;
+    --soft: #f8f0ff;
+    --night: #10091d;
 }
 
 * {
@@ -25,8 +26,8 @@ html {
 body {
     margin: 0;
     min-height: 100vh;
+    background: var(--night);
     color: var(--soft);
-    background: #10091d;
     font-family: Georgia, "Times New Roman", serif;
     overflow-x: hidden;
 }
@@ -37,49 +38,39 @@ body {
     position: fixed;
     inset: 0;
     z-index: 0;
-    overflow: hidden;
-}
 
-.background img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    filter: blur(3px) brightness(.42);
+    background:
+        linear-gradient(
+            rgba(12, 7, 22, .72),
+            rgba(12, 7, 22, .88)
+        ),
+        url("images/49f06e67c92ef0fdbb937d1dece0fa7b.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter: blur(3px);
     transform: scale(1.04);
 }
+
+/* PURPLE ATMOSPHERE */
 
 .background::after {
     content: "";
     position: absolute;
     inset: 0;
+
     background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(151, 96, 197, .20),
+            transparent 50%
+        ),
         linear-gradient(
             180deg,
-            rgba(13, 7, 25, .65),
-            rgba(17, 9, 29, .76) 45%,
-            rgba(12, 7, 22, .88)
-        );
-}
-
-/* PURPLE ATMOSPHERE */
-
-.ambient {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-
-    background:
-        radial-gradient(
-            ellipse at 50% 15%,
-            rgba(147, 102, 193, .20),
-            transparent 55%
-        ),
-        radial-gradient(
-            ellipse at 50% 90%,
-            rgba(108, 69, 157, .20),
-            transparent 50%
+            rgba(15, 8, 28, .2),
+            rgba(12, 7, 23, .65)
         );
 }
 
@@ -90,7 +81,7 @@ body {
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 2;
+    z-index: 1;
     pointer-events: none;
 }
 
@@ -98,21 +89,21 @@ body {
 
 main {
     position: relative;
-    z-index: 3;
+    z-index: 2;
 
-    width: 100%;
     min-height: 100vh;
 
     display: flex;
     flex-direction: column;
     align-items: center;
 
-    padding: 35px 20px 90px;
+    padding: 40px 18px 90px;
 }
 
 /* INTRO */
 
 .intro {
+    width: 100%;
     min-height: 85vh;
 
     display: flex;
@@ -121,106 +112,131 @@ main {
     justify-content: center;
 
     text-align: center;
-    width: 100%;
+}
 
-    animation: fadeIn 2.5s ease both;
+.music-card {
+    width: min(540px, 100%);
+
+    padding: 55px 25px;
+
+    border: 1px solid rgba(230, 207, 255, .22);
+    border-radius: 38px;
+
+    background: rgba(25, 14, 40, .76);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, .35),
+        0 0 45px rgba(160, 104, 213, .10);
+
+    animation: appear 2s ease both;
 }
 
 .music-icon {
     font-size: 38px;
-    color: #dfc6ff;
-    margin-bottom: 25px;
-    text-shadow: 0 0 25px #a878e5;
-    animation: musicGlow 3s ease-in-out infinite alternate;
+    color: var(--light);
+    margin-bottom: 28px;
+
+    animation: musicFloat 3s ease-in-out infinite;
 }
 
-.intro-text {
-    font-size: clamp(17px, 4vw, 23px);
-    color: #eee1ff;
-    font-style: italic;
-    margin-bottom: 25px;
+.music-title {
+    font-size: 21px;
+    margin-bottom: 30px;
+    color: #f1e5ff;
 }
 
-.intro-subtitle {
-    font: 10px Arial, sans-serif;
-    letter-spacing: .28em;
-    text-transform: uppercase;
-    color: #cbb2e5;
+.play-button {
+    padding: 19px 45px;
+
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50px;
+
+    background: #8959b5;
+    color: white;
+
+    font: 13px Arial, sans-serif;
+    letter-spacing: .15em;
+
+    cursor: pointer;
+
+    transition: .3s ease;
 }
 
-@keyframes musicGlow {
-    to {
-        transform: scale(1.12);
-        text-shadow: 0 0 35px #c39aff;
-    }
+.play-button:hover {
+    background: #a274ce;
+    transform: translateY(-3px);
+}
+
+.play-button:active {
+    transform: scale(.96);
+}
+
+#musicMessage {
+    font: 11px Arial, sans-serif;
+    letter-spacing: .08em;
+    color: #d4c1e8;
+    margin-top: 22px;
+    line-height: 1.7;
 }
 
 /* POEM */
 
-.poem-wrap {
-    width: min(680px, 100%);
+.poem-container {
+    width: min(720px, 100%);
+
+    margin: 30px auto 0;
+
+    padding: clamp(35px, 7vw, 65px) clamp(20px, 5vw, 40px);
+
+    border: 1px solid rgba(228, 203, 255, .22);
+    border-radius: 30px;
+
+    background: rgba(24, 13, 39, .76);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, .3),
+        inset 0 0 35px rgba(188, 143, 255, .035);
+
+    text-align: center;
 
     opacity: 0;
     transform: translateY(35px);
 
-    transition:
-        opacity 2s ease,
-        transform 2s ease;
+    transition: opacity 2s ease, transform 2s ease;
 }
 
-.poem-wrap.visible {
+.poem-container.visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-.poem-card {
-    width: 100%;
-
-    padding: clamp(35px, 7vw, 65px) 24px;
-
-    border: 1px solid rgba(225, 202, 255, .23);
-    border-radius: 25px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(24, 14, 39, .78),
-            rgba(14, 8, 27, .83)
-        );
-
-    backdrop-filter: blur(13px);
-    -webkit-backdrop-filter: blur(13px);
-
-    box-shadow:
-        0 20px 80px rgba(0, 0, 0, .35),
-        inset 0 0 40px rgba(177, 138, 255, .05);
-
-    text-align: center;
-}
-
 .poem-title {
-    font-size: clamp(29px, 6vw, 43px);
-    font-weight: 400;
+    font-size: clamp(30px, 6vw, 43px);
+    font-weight: normal;
 
-    color: #ead8ff;
+    color: #e8d5ff;
 
     margin: 0 0 55px;
 
-    text-shadow: 0 0 25px rgba(190, 146, 255, .4);
+    text-shadow: 0 0 25px rgba(195, 147, 255, .35);
 }
 
-/* STANZAS */
-
 .stanza {
-    font-size: clamp(16px, 3.5vw, 22px);
-    line-height: 2;
+    font-size: clamp(17px, 3.3vw, 23px);
+    line-height: 1.95;
 
-    color: #f5edff;
+    color: #f3eaff;
 
-    margin: 0 auto 55px;
+    margin: 0 auto 65px;
 
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(20px);
 
     transition:
         opacity 1.8s ease,
@@ -241,10 +257,10 @@ main {
 .signature {
     margin-top: 65px;
 
-    font-size: clamp(17px, 3.5vw, 22px);
+    font-size: 20px;
     font-style: italic;
 
-    color: #d9c0fa;
+    color: #d8b9f5;
 
     opacity: 0;
     transition: opacity 2s ease;
@@ -254,88 +270,116 @@ main {
     opacity: 1;
 }
 
+.dedication {
+    margin-top: 30px;
+
+    font-size: 17px;
+    font-style: italic;
+
+    color: #d8b9f5;
+
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.dedication.show {
+    opacity: 1;
+}
+
 /* FOOTER */
 
 footer {
-    margin-top: 130px;
+    position: relative;
+    z-index: 2;
 
     text-align: center;
 
-    font: 10px Arial, sans-serif;
-    letter-spacing: .3em;
+    margin-top: 100px;
 
-    color: #c3acd9;
+    font: 10px Arial, sans-serif;
+    letter-spacing: .25em;
+
+    color: #c2acd9;
     opacity: .8;
 }
 
 /* MUSIC PLAYER */
 
-.music {
+.music-player {
     position: fixed;
     z-index: 5;
 
-    right: 16px;
-    bottom: 16px;
+    bottom: 17px;
+    right: 17px;
 
     display: flex;
     align-items: center;
     gap: 12px;
 
-    padding: 13px 19px;
+    padding: 12px 18px;
 
-    border: 1px solid rgba(225, 202, 255, .25);
-    border-radius: 35px;
+    border: 1px solid rgba(230, 205, 255, .25);
+    border-radius: 40px;
 
-    background: rgba(20, 12, 35, .85);
+    background: rgba(23, 13, 38, .92);
 
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(15px);
 
     color: white;
 
-    font: 12px Arial, sans-serif;
+    font: 11px Arial, sans-serif;
+}
+
+.music-player button {
+    background: transparent;
+    border: none;
+
+    color: white;
+    font-size: 17px;
+
+    cursor: pointer;
 }
 
 .equalizer {
     display: flex;
     align-items: center;
     gap: 3px;
-    height: 18px;
+    height: 17px;
 }
 
-.equalizer i {
-    display: block;
+.equalizer span {
     width: 3px;
     height: 5px;
 
-    background: #d8b8ff;
     border-radius: 5px;
+    background: #c9a2f2;
 }
 
-.music.playing .equalizer i {
-    animation: equalize .7s infinite alternate;
+.music-player.playing .equalizer span {
+    animation: equalize .6s ease-in-out infinite alternate;
 }
 
-.music.playing .equalizer i:nth-child(2) {
-    animation-delay: -.3s;
-}
-
-.music.playing .equalizer i:nth-child(3) {
-    animation-delay: -.5s;
-}
-
-.music.playing .equalizer i:nth-child(4) {
+.equalizer span:nth-child(2) {
     animation-delay: -.2s;
 }
 
+.equalizer span:nth-child(3) {
+    animation-delay: -.4s;
+}
+
+.equalizer span:nth-child(4) {
+    animation-delay: -.3s;
+}
+
+/* ANIMATIONS */
+
 @keyframes equalize {
     to {
-        height: 17px;
+        height: 16px;
     }
 }
 
-/* STAR ANIMATIONS */
-
-@keyframes fadeIn {
+@keyframes appear {
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -347,20 +391,32 @@ footer {
     }
 }
 
+@keyframes musicFloat {
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
 /* MOBILE */
 
 @media(max-width: 600px) {
 
     main {
-        padding: 20px 15px 80px;
+        padding: 25px 15px 75px;
     }
 
     .intro {
-        min-height: 85vh;
+        min-height: 90vh;
     }
 
-    .poem-card {
-        padding: 38px 20px;
+    .music-card {
+        padding: 48px 20px;
+        border-radius: 30px;
+    }
+
+    .poem-container {
+        padding: 40px 20px;
+        border-radius: 25px;
     }
 
     .poem-title {
@@ -368,20 +424,17 @@ footer {
     }
 
     .stanza {
-        line-height: 1.9;
-        margin-bottom: 48px;
+        line-height: 1.85;
+        margin-bottom: 55px;
     }
 
     .signature {
         margin-top: 55px;
     }
 
-    footer {
-        margin-top: 100px;
-    }
-
-    .background img {
-        object-position: center;
+    .music-player {
+        bottom: 12px;
+        right: 12px;
     }
 }
 
@@ -390,7 +443,6 @@ footer {
     *::before,
     *::after {
         animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
     }
 }
@@ -399,16 +451,11 @@ footer {
 
 <body>
 
-<!-- BACKGROUND PHOTO -->
+<!-- BACKGROUND -->
 
-<div class="background">
-    <img
-        src="images/49f06e67c92ef0fdbb937d1dece0fa7b.jpg"
-        alt=""
-    >
-</div>
+<div class="background"></div>
 
-<div class="ambient"></div>
+<!-- STARFIELD -->
 
 <canvas id="stars"></canvas>
 
@@ -418,14 +465,22 @@ footer {
 
     <section class="intro">
 
-        <div class="music-icon">♫</div>
+        <div class="music-card">
 
-        <div class="intro-text">
-            A little melody for you, darling.
-        </div>
+            <div class="music-icon">♫</div>
 
-        <div class="intro-subtitle">
-            made with love, just for you ♡
+            <div class="music-title">
+                A little melody for you, darling.
+            </div>
+
+            <button class="play-button" id="playButton">
+                PLAY ME ♡
+            </button>
+
+            <div id="musicMessage">
+                preparing a little melody for you...
+            </div>
+
         </div>
 
     </section>
@@ -433,41 +488,41 @@ footer {
 
     <!-- POEM -->
 
-    <section class="poem-wrap" id="poem">
+    <section class="poem-container" id="poem">
 
-        <div class="poem-card">
+        <h1 class="poem-title">
+            Both, Always.
+        </h1>
 
-            <h1 class="poem-title">
-                Both, Always.
-            </h1>
+        <p class="stanza">
+            they say that<br>
+            the most beautiful things<br>
+            are not seen, but felt.<br>
+            although, i think you are both.
+        </p>
 
-            <p class="stanza">
-                they say that<br>
-                the most beautiful things<br>
-                are not seen, but felt.<br>
-                although, i think you are both.
-            </p>
+        <p class="stanza">
+            your beauty has never<br>
+            been a doubt to me, for your soul<br>
+            is even more charming than your face.<br>
+            and our spark is undoubtedly present,<br>
+            for no water could ever quench<br>
+            the flames of our fire.
+        </p>
 
-            <p class="stanza">
-                your beauty has never<br>
-                been a doubt to me, for your soul<br>
-                is even more charming than your face.<br>
-                and our spark is undoubtedly present,<br>
-                for no water could ever quench<br>
-                the flames of our fire.
-            </p>
+        <p class="stanza">
+            they say that<br>
+            the most beautiful things<br>
+            are not seen, but felt.<br>
+            so why are you both?
+        </p>
 
-            <p class="stanza">
-                they say that<br>
-                the most beautiful things<br>
-                are not seen, but felt.<br>
-                so why are you both?
-            </p>
+        <div class="signature" id="signature">
+            - ♡
+        </div>
 
-            <div class="signature" id="signature">
-                and always, your darling. ♡
-            </div>
-
+        <div class="dedication" id="dedication">
+            and always, your darling.
         </div>
 
     </section>
@@ -480,52 +535,58 @@ footer {
 </main>
 
 
-<!-- MUSIC -->
+<!-- AUDIO -->
 
 <audio
     id="song"
-    src="music/Amiel%20Sol%20-%20Ikaw%20Lang%20Patutunguhan%20(SPOTISAVER).mp3"
     preload="auto"
     loop
-    playsinline>
+    playsinline
+    src="music/Amiel%20Sol%20-%20Ikaw%20Lang%20Patutunguhan%20%28SPOTISAVER%29.mp3">
 </audio>
 
 
-<!-- MUSIC STATUS -->
+<!-- FLOATING MUSIC CONTROL -->
 
-<div class="music" id="musicBar">
+<div class="music-player" id="musicPlayer">
 
-    <span class="equalizer">
-        <i></i>
-        <i></i>
-        <i></i>
-        <i></i>
+    <button id="musicToggle" aria-label="Play music">
+        ▶
+    </button>
+
+    <div class="equalizer">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <span id="playerStatus">
+        paused
     </span>
-
-    <span id="status">loading melody...</span>
 
 </div>
 
 
 <script>
 
-/* ===================================
-   STARFIELD ANIMATION
-=================================== */
+/* =====================================
+   STAR ANIMATION
+===================================== */
 
 const canvas = document.getElementById("stars");
 const ctx = canvas.getContext("2d");
 
-let width;
-let height;
 let stars = [];
+let width, height;
+let dpr;
 
-function resize() {
+function resizeStars() {
+
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     width = window.innerWidth;
     height = window.innerHeight;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     canvas.width = width * dpr;
     canvas.height = height * dpr;
@@ -535,29 +596,20 @@ function resize() {
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.min(
-        180,
-        Math.floor(width * height / 4500)
+    stars = Array.from(
+        { length: Math.min(160, Math.floor(width * height / 4500)) },
+        () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 1.4 + .3,
+            opacity: Math.random() * .7 + .2,
+            speed: Math.random() * .015 + .003,
+            phase: Math.random() * Math.PI * 2
+        })
     );
-
-    stars = Array.from({ length: count }, () => ({
-
-        x: Math.random() * width,
-        y: Math.random() * height,
-
-        radius: Math.random() * 1.4 + .3,
-
-        opacity: Math.random() * .7 + .2,
-
-        speed: Math.random() * .002 + .0005,
-
-        phase: Math.random() * Math.PI * 2
-
-    }));
-
 }
 
-function animateStars(time) {
+function drawStars(time) {
 
     ctx.clearRect(0, 0, width, height);
 
@@ -568,8 +620,6 @@ function animateStars(time) {
 
         ctx.beginPath();
 
-        ctx.fillStyle = `rgba(244,231,255,${alpha})`;
-
         ctx.arc(
             star.x,
             star.y,
@@ -578,123 +628,218 @@ function animateStars(time) {
             Math.PI * 2
         );
 
+        ctx.fillStyle = `rgba(238,220,255,${alpha})`;
+
         ctx.fill();
 
     });
 
-    requestAnimationFrame(animateStars);
-
+    requestAnimationFrame(drawStars);
 }
 
-resize();
+resizeStars();
 
-window.addEventListener("resize", resize);
+window.addEventListener("resize", resizeStars);
 
-requestAnimationFrame(animateStars);
+requestAnimationFrame(drawStars);
 
 
-/* ===================================
-   AUTOMATIC MUSIC PLAYBACK
-=================================== */
+/* =====================================
+   MUSIC SYSTEM
+===================================== */
 
 const audio = document.getElementById("song");
 
-const musicBar = document.getElementById("musicBar");
+const playButton = document.getElementById("playButton");
+const musicToggle = document.getElementById("musicToggle");
 
-const status = document.getElementById("status");
+const musicPlayer = document.getElementById("musicPlayer");
+
+const playerStatus = document.getElementById("playerStatus");
+const musicMessage = document.getElementById("musicMessage");
 
 
-async function startMusic() {
+function updateMusicUI(playing) {
+
+    if (playing) {
+
+        musicPlayer.classList.add("playing");
+
+        musicToggle.textContent = "Ⅱ";
+        musicToggle.setAttribute("aria-label", "Pause music");
+
+        playerStatus.textContent = "playing";
+
+        playButton.textContent = "PLAYING ♡";
+
+        musicMessage.textContent =
+            "a little melody, just for you ♡";
+
+    } else {
+
+        musicPlayer.classList.remove("playing");
+
+        musicToggle.textContent = "▶";
+        musicToggle.setAttribute("aria-label", "Play music");
+
+        playerStatus.textContent = "paused";
+
+        playButton.textContent = "PLAY ME ♡";
+
+    }
+}
+
+
+async function playMusic() {
 
     try {
 
-        audio.volume = 0.85;
+        audio.volume = 1;
 
         await audio.play();
 
-        musicBar.classList.add("playing");
-
-        status.textContent = "now playing ♡";
+        updateMusicUI(true);
 
     } catch (error) {
 
-        console.log("Autoplay was blocked:", error);
+        updateMusicUI(false);
 
-        musicBar.classList.remove("playing");
+        musicMessage.textContent =
+            "Your browser blocked autoplay. Tap PLAY ME to listen ♡";
 
-        status.textContent = "autoplay restricted";
+        console.log("Audio playback blocked:", error);
 
     }
+}
+
+
+function pauseMusic() {
+
+    audio.pause();
+
+    updateMusicUI(false);
 
 }
 
 
-/* Attempt playback immediately when the page loads. */
+playButton.addEventListener("click", () => {
 
-window.addEventListener("load", () => {
-
-    setTimeout(() => {
-
-        startMusic();
-
-    }, 1000);
+    if (audio.paused) {
+        playMusic();
+    } else {
+        pauseMusic();
+    }
 
 });
 
 
-/* ===================================
-   POEM REVEAL
-=================================== */
+musicToggle.addEventListener("click", () => {
 
-setTimeout(() => {
+    if (audio.paused) {
+        playMusic();
+    } else {
+        pauseMusic();
+    }
 
-    const poem = document.getElementById("poem");
-
-    poem.classList.add("visible");
-
-    const stanzas = document.querySelectorAll(".stanza");
-
-    stanzas.forEach((stanza, index) => {
-
-        setTimeout(() => {
-
-            stanza.classList.add("show");
-
-        }, 1000 + index * 2200);
-
-    });
-
-    setTimeout(() => {
-
-        document.getElementById("signature")
-            .classList.add("show");
-
-    }, 1000 + stanzas.length * 2200);
-
-}, 9000);
+});
 
 
-/* ===================================
-   AUDIO ERROR HANDLING
-=================================== */
+audio.addEventListener("playing", () => {
+    updateMusicUI(true);
+});
+
+
+audio.addEventListener("pause", () => {
+    updateMusicUI(false);
+});
+
 
 audio.addEventListener("error", () => {
 
-    status.textContent = "music unavailable";
+    musicMessage.textContent =
+        "Unable to load music. Please check the music file path.";
 
-    console.error(
-        "Unable to load the MP3. Check the filename and folder."
-    );
+    playerStatus.textContent = "audio error";
+
+});
+
+
+/* =====================================
+   AUTOPLAY ATTEMPT
+===================================== */
+
+window.addEventListener("load", () => {
+
+    // Attempt autoplay as soon as the page loads.
+    playMusic();
 
 });
 
-audio.addEventListener("ended", () => {
 
-    audio.play();
+/* =====================================
+   POEM REVEAL
+===================================== */
 
+const poem = document.getElementById("poem");
+
+const stanzas = document.querySelectorAll(".stanza");
+
+const signature = document.getElementById("signature");
+
+const dedication = document.getElementById("dedication");
+
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            poem.classList.add("visible");
+
+            stanzas.forEach((stanza, index) => {
+
+                setTimeout(() => {
+
+                    stanza.classList.add("show");
+
+                }, 1000 + index * 2300);
+
+            });
+
+            setTimeout(() => {
+
+                signature.classList.add("show");
+
+            }, 1000 + stanzas.length * 2300);
+
+            setTimeout(() => {
+
+                dedication.classList.add("show");
+
+            }, 1800 + stanzas.length * 2300);
+
+            observer.unobserve(poem);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
 });
+
+
+observer.observe(poem);
+
+
+/* =====================================
+   AUDIO PRELOAD
+===================================== */
+
+audio.load();
 
 </script>
 
 </body>
-</html>
+</html> 
