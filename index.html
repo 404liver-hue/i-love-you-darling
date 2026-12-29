@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10091d">
 
-<title>i love you so much, Always ♡</title>
+<title>I Love You, Always ♡</title>
 
 <style>
 :root {
@@ -53,8 +53,6 @@ body {
     filter: blur(3px);
     transform: scale(1.04);
 }
-
-/* PURPLE ATMOSPHERE */
 
 .background::after {
     content: "";
@@ -451,7 +449,7 @@ footer {
 
 <body>
 
-<!-- BACKGROUND -->
+<!-- BACKGROUND IMAGE -->
 
 <div class="background"></div>
 
@@ -485,13 +483,12 @@ footer {
 
     </section>
 
-
     <!-- POEM -->
 
     <section class="poem-container" id="poem">
 
         <h1 class="poem-title">
-            I love you, Always.
+            I Love You, Always.
         </h1>
 
         <p class="stanza">
@@ -518,7 +515,7 @@ footer {
         </p>
 
         <div class="signature" id="signature">
-            - ♡
+            ♡
         </div>
 
         <div class="dedication" id="dedication">
@@ -527,13 +524,11 @@ footer {
 
     </section>
 
-
     <footer>
         MADE WITH LOVE, JUST FOR YOU ♡
     </footer>
 
 </main>
-
 
 <!-- AUDIO -->
 
@@ -545,8 +540,7 @@ footer {
     src="music/Amiel%20Sol%20-%20Ikaw%20Lang%20Patutunguhan%20%28SPOTISAVER%29.mp3">
 </audio>
 
-
-<!-- FLOATING MUSIC CONTROL -->
+<!-- MUSIC PLAYER -->
 
 <div class="music-player" id="musicPlayer">
 
@@ -566,7 +560,6 @@ footer {
     </span>
 
 </div>
-
 
 <script>
 
@@ -597,7 +590,12 @@ function resizeStars() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     stars = Array.from(
-        { length: Math.min(160, Math.floor(width * height / 4500)) },
+        {
+            length: Math.min(
+                160,
+                Math.floor(width * height / 4500)
+            )
+        },
         () => ({
             x: Math.random() * width,
             y: Math.random() * height,
@@ -616,7 +614,12 @@ function drawStars(time) {
     stars.forEach(star => {
 
         const alpha = star.opacity *
-            (.5 + .5 * Math.sin(time * star.speed + star.phase));
+            (
+                .5 +
+                .5 * Math.sin(
+                    time * star.speed + star.phase
+                )
+            );
 
         ctx.beginPath();
 
@@ -628,7 +631,8 @@ function drawStars(time) {
             Math.PI * 2
         );
 
-        ctx.fillStyle = `rgba(238,220,255,${alpha})`;
+        ctx.fillStyle =
+            `rgba(238,220,255,${alpha})`;
 
         ctx.fill();
 
@@ -650,13 +654,20 @@ requestAnimationFrame(drawStars);
 
 const audio = document.getElementById("song");
 
-const playButton = document.getElementById("playButton");
-const musicToggle = document.getElementById("musicToggle");
+const playButton =
+    document.getElementById("playButton");
 
-const musicPlayer = document.getElementById("musicPlayer");
+const musicToggle =
+    document.getElementById("musicToggle");
 
-const playerStatus = document.getElementById("playerStatus");
-const musicMessage = document.getElementById("musicMessage");
+const musicPlayer =
+    document.getElementById("musicPlayer");
+
+const playerStatus =
+    document.getElementById("playerStatus");
+
+const musicMessage =
+    document.getElementById("musicMessage");
 
 
 function updateMusicUI(playing) {
@@ -666,7 +677,11 @@ function updateMusicUI(playing) {
         musicPlayer.classList.add("playing");
 
         musicToggle.textContent = "Ⅱ";
-        musicToggle.setAttribute("aria-label", "Pause music");
+
+        musicToggle.setAttribute(
+            "aria-label",
+            "Pause music"
+        );
 
         playerStatus.textContent = "playing";
 
@@ -680,7 +695,11 @@ function updateMusicUI(playing) {
         musicPlayer.classList.remove("playing");
 
         musicToggle.textContent = "▶";
-        musicToggle.setAttribute("aria-label", "Play music");
+
+        musicToggle.setAttribute(
+            "aria-label",
+            "Play music"
+        );
 
         playerStatus.textContent = "paused";
 
@@ -707,7 +726,10 @@ async function playMusic() {
         musicMessage.textContent =
             "Your browser blocked autoplay. Tap PLAY ME to listen ♡";
 
-        console.log("Audio playback blocked:", error);
+        console.log(
+            "Audio playback blocked:",
+            error
+        );
 
     }
 }
@@ -770,7 +792,6 @@ audio.addEventListener("error", () => {
 
 window.addEventListener("load", () => {
 
-    // Attempt autoplay as soon as the page loads.
     playMusic();
 
 });
@@ -782,52 +803,58 @@ window.addEventListener("load", () => {
 
 const poem = document.getElementById("poem");
 
-const stanzas = document.querySelectorAll(".stanza");
+const stanzas =
+    document.querySelectorAll(".stanza");
 
-const signature = document.getElementById("signature");
+const signature =
+    document.getElementById("signature");
 
-const dedication = document.getElementById("dedication");
+const dedication =
+    document.getElementById("dedication");
 
 
-const observer = new IntersectionObserver((entries) => {
+const observer = new IntersectionObserver(
+    (entries) => {
 
-    entries.forEach(entry => {
+        entries.forEach(entry => {
 
-        if (entry.isIntersecting) {
+            if (entry.isIntersecting) {
 
-            poem.classList.add("visible");
+                poem.classList.add("visible");
 
-            stanzas.forEach((stanza, index) => {
+                stanzas.forEach((stanza, index) => {
+
+                    setTimeout(() => {
+
+                        stanza.classList.add("show");
+
+                    }, 1000 + index * 2300);
+
+                });
 
                 setTimeout(() => {
 
-                    stanza.classList.add("show");
+                    signature.classList.add("show");
 
-                }, 1000 + index * 2300);
+                }, 1000 + stanzas.length * 2300);
 
-            });
+                setTimeout(() => {
 
-            setTimeout(() => {
+                    dedication.classList.add("show");
 
-                signature.classList.add("show");
+                }, 1800 + stanzas.length * 2300);
 
-            }, 1000 + stanzas.length * 2300);
+                observer.unobserve(poem);
 
-            setTimeout(() => {
+            }
 
-                dedication.classList.add("show");
+        });
 
-            }, 1800 + stanzas.length * 2300);
-
-            observer.unobserve(poem);
-
-        }
-
-    });
-
-}, {
-    threshold: 0.15
-});
+    },
+    {
+        threshold: 0.15
+    }
+);
 
 
 observer.observe(poem);
@@ -842,4 +869,4 @@ audio.load();
 </script>
 
 </body>
-</html> 
+</html>
